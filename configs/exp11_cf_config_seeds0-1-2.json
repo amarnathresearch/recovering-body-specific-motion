@@ -1,0 +1,70 @@
+{
+ "notebook": "exp11_counterfactual_supervision v1",
+ "arm_A": "matched-sampler baseline (same sampler as B-D; not the v4 baseline, which used the original twin sampler)",
+ "materials": [
+  "m1_stiff",
+  "m2_firm",
+  "m3_soft",
+  "m4_bouncy"
+ ],
+ "configs": [
+  [
+   "A",
+   0.0,
+   0.0
+  ],
+  [
+   "B",
+   5.0,
+   0.0
+  ],
+  [
+   "B",
+   20.0,
+   0.0
+  ],
+  [
+   "B",
+   80.0,
+   0.0
+  ],
+  [
+   "C",
+   0.0,
+   2.5
+  ],
+  [
+   "C",
+   0.0,
+   10.0
+  ],
+  [
+   "C",
+   0.0,
+   40.0
+  ],
+  [
+   "D",
+   20.0,
+   10.0
+  ]
+ ],
+ "folds": [
+  0,
+  1,
+  2
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "steps": 3000,
+ "batch": 16,
+ "clip_len": 12,
+ "decoder_fixed_for_pixel_term": true,
+ "latent_target_detached": true,
+ "height_units": "64-px render units; x0.75 for the 48-px model input",
+ "torch": "2.11.0+cu130",
+ "device": "cuda"
+}

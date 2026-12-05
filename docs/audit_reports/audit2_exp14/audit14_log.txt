@@ -1,0 +1,156 @@
+
+===== corr: clips 996, runs 30, groups 21, units per variant 21
+max |own gain - stored| 1.1102230246251565e-16  calib 2.220446049250313e-16  lat 2.220446049250313e-16
+fold bear: test groups 4, test animals 6, clips/run 35
+fold canine: test groups 4, test animals 7, clips/run 33
+fold cat_raccoon_hog: test groups 4, test animals 4, clips/run 18
+fold deer: test groups 6, test animals 11, clips/run 61
+fold rabbit: test groups 3, test animals 4, clips/run 19
+groups held out in >1 fold: []
+animals tested in a fold that is not their meta family: ['pumaRW']
+
+===== leaky: clips 996, runs 30, groups 24, units per variant 24
+max |own gain - stored| 1.6653345369377348e-16  calib 2.220446049250313e-16  lat 4.440892098500626e-16
+fold bear: test groups 4, test animals 6, clips/run 35
+fold canine: test groups 6, test animals 6, clips/run 29
+fold cat_raccoon_hog: test groups 5, test animals 5, clips/run 22
+fold deer: test groups 6, test animals 11, clips/run 61
+fold rabbit: test groups 3, test animals 4, clips/run 19
+groups held out in >1 fold: []
+animals tested in a fold that is not their meta family: []
+
+===== animation-sharing check from meta (same cls AND same frame count, >=3 of them)
+corr: matching-signature pairs across folds: [('foxWDFS', 'tigerD8H', 3), ('huskydog3T', 'tigerD8H', 3), ('pumaRW', 'tigerD8H', 3)]
+corr: matching-signature pairs in different groups: [('bear3EP', 'bearPDD', 3), ('bear84Q', 'bearPDD', 3), ('bear9AK', 'bearPDD', 3), ('deer2MB', 'deerLO1', 3), ('deerA4K', 'deerFEL', 5), ('deerA4K', 'deerOMG', 5), ('deerA4K', 'moose1DOG', 4), ('deerA4K', 'moose45D', 4), ('deerA4K', 'moose6OK9', 4), ('doggieMN5', 'foxYSY', 6), ('doggieMN5', 'foxZED', 5), ('foxWDFS', 'tigerD8H', 3), ('foxYSY', 'foxZED', 5), ('huskydog3T', 'tigerD8H', 3), ('pumaRW', 'tigerD8H', 3)]
+leaky: matching-signature pairs across folds: [('canieLTT', 'pumaRW', 3), ('foxWDFS', 'pumaRW', 4), ('foxWDFS', 'tigerD8H', 3), ('huskydog3T', 'pumaRW', 4), ('huskydog3T', 'tigerD8H', 3)]
+leaky: matching-signature pairs in different groups: [('bear3EP', 'bearPDD', 3), ('bear84Q', 'bearPDD', 3), ('bear9AK', 'bearPDD', 3), ('canieLTT', 'foxWDFS', 3), ('canieLTT', 'huskydog3T', 3), ('canieLTT', 'pumaRW', 3), ('deer2MB', 'deerLO1', 3), ('deerA4K', 'deerFEL', 5), ('deerA4K', 'deerOMG', 5), ('deerA4K', 'moose1DOG', 4), ('deerA4K', 'moose45D', 4), ('deerA4K', 'moose6OK9', 4), ('doggieMN5', 'foxYSY', 6), ('doggieMN5', 'foxZED', 5), ('foxWDFS', 'huskydog3T', 4), ('foxWDFS', 'pumaRW', 4), ('foxWDFS', 'tigerD8H', 3), ('foxYSY', 'foxZED', 5), ('huskydog3T', 'pumaRW', 4), ('huskydog3T', 'tigerD8H', 3), ('pumaRW', 'tigerD8H', 3)]
+
+===== headline numbers: corr
+calib [0.748 0.686 0.816]
+pred [0.193 0.101 0.292]
+nb_calib [0.746 0.653 0.84 ]
+nb_pred [0.155 0.084 0.25 ]
+lat [1.052 0.889 1.2  ]
+swap [0.179 0.103 0.288]
+retained fraction (ratio of means) 0.258 | mean of per-group ratios 0.266 | median per-group ratio 0.282
+pmc: mean -0.555 [-0.693,-0.444] below0 21 above0 0 p 9.54e-07 holm 3.81e-06
+lat1: mean 0.052 [-0.111,0.200] below0 9 above0 12 p 4.32e-01 holm 0.864
+bmn: mean 0.038 [-0.022,0.087] below0 8 above0 13 p 1.11e-01 holm 0.333
+oms: mean 0.014 [-0.035,0.066] below0 10 above0 11 p 6.83e-01 holm 0.864
+pmc_loo [-0.557 -0.695 -0.445] below0 21
+pmc_clipmean [-0.588 -0.73  -0.466] below0 21
+oms_matched [ 0.014 -0.035  0.066] below0 10
+by fold (body-code model, mean over groups):
+                   cal    own    pmc  nb_own    bmn    lat    oms
+fold                                                             
+bear             0.791  0.327 -0.464   0.269  0.058  1.031 -0.011
+canine           0.742  0.256 -0.486   0.198  0.059  1.283  0.098
+cat_raccoon_hog  0.854  0.049 -0.805   0.087 -0.038  0.824 -0.043
+deer             0.703  0.161 -0.541   0.076  0.085  1.115  0.037
+rabbit           0.651  0.187 -0.465   0.196 -0.009  0.948 -0.032
+leave-one-family-out (exclude family, mean over remaining groups):
+  drop bear             pmc -0.577 [-0.731,-0.463]  bmn +0.033 [-0.039,+0.093] p_bmn 0.284
+  drop canine           pmc -0.572 [-0.733,-0.434]  bmn +0.033 [-0.037,+0.088] p_bmn 0.207
+  drop cat_raccoon_hog  pmc -0.496 [-0.566,-0.411]  bmn +0.056 [+0.007,+0.099] p_bmn 0.015
+  drop deer             pmc -0.561 [-0.733,-0.416]  bmn +0.019 [-0.041,+0.074] p_bmn 0.524
+  drop rabbit           pmc -0.570 [-0.729,-0.441]  bmn +0.046 [-0.022,+0.099] p_bmn 0.090
+run-level units n = 63 (3 seeds x groups) vs group-level n = 21
+mean across-seed SD of group predicted gain: {'infonce': 0.071, 'no_body': 0.054}
+runs with latent ratio < 1: 6 / 15
+
+===== headline numbers: leaky
+calib [0.764 0.688 0.825]
+pred [0.222 0.123 0.324]
+nb_calib [0.739 0.653 0.811]
+nb_pred [0.154 0.081 0.245]
+lat [1.049 0.884 1.187]
+swap [0.227 0.137 0.325]
+retained fraction (ratio of means) 0.291 | mean of per-group ratios 0.29 | median per-group ratio 0.296
+pmc: mean -0.542 [-0.647,-0.452] below0 24 above0 0 p 1.19e-07 holm 4.77e-07
+lat1: mean 0.049 [-0.116,0.187] below0 10 above0 14 p 3.17e-01 holm 0.633
+bmn: mean 0.068 [0.005,0.119] below0 5 above0 19 p 2.81e-03 holm 0.00844
+oms: mean -0.004 [-0.055,0.041] below0 11 above0 13 p 8.33e-01 holm 0.833
+pmc_loo [-0.542 -0.647 -0.452] below0 24
+pmc_clipmean [-0.59  -0.701 -0.473] below0 24
+oms_matched [-0.004 -0.055  0.041] below0 11
+by fold (body-code model, mean over groups):
+                   cal    own    pmc  nb_own    bmn    lat    oms
+fold                                                             
+bear             0.828  0.356 -0.472   0.272  0.084  1.030  0.006
+canine           0.828  0.312 -0.516   0.194  0.118  1.240  0.012
+cat_raccoon_hog  0.792  0.085 -0.707   0.086 -0.000  0.825 -0.071
+deer             0.693  0.173 -0.520   0.071  0.102  1.094  0.047
+rabbit           0.645  0.191 -0.454   0.195 -0.004  0.976 -0.040
+leave-one-family-out (exclude family, mean over remaining groups):
+  drop bear             pmc -0.556 [-0.670,-0.470]  bmn +0.065 [-0.013,+0.126] p_bmn 0.015
+  drop canine           pmc -0.550 [-0.679,-0.432]  bmn +0.052 [-0.017,+0.109] p_bmn 0.038
+  drop cat_raccoon_hog  pmc -0.498 [-0.560,-0.422]  bmn +0.087 [+0.024,+0.133] p_bmn 0.001
+  drop deer             pmc -0.549 [-0.678,-0.427]  bmn +0.057 [-0.017,+0.118] p_bmn 0.027
+  drop rabbit           pmc -0.554 [-0.675,-0.453]  bmn +0.079 [+0.010,+0.131] p_bmn 0.001
+run-level units n = 72 (3 seeds x groups) vs group-level n = 24
+mean across-seed SD of group predicted gain: {'infonce': 0.086, 'no_body': 0.059}
+runs with latent ratio < 1: 7 / 15
+
+===== Q5: leaky vs corrected, body - no_body
+corr                    bmn    own  nb_own
+fold                                 
+bear             0.058  0.327   0.269
+canine           0.059  0.256   0.198
+cat_raccoon_hog -0.038  0.049   0.087
+deer             0.085  0.161   0.076
+rabbit          -0.009  0.187   0.196
+leaky                    bmn    own  nb_own
+fold                                 
+bear             0.084  0.356   0.272
+canine           0.118  0.312   0.194
+cat_raccoon_hog -0.000  0.085   0.086
+deer             0.102  0.173   0.071
+rabbit          -0.004  0.191   0.195
+groups common to both runs: 21
+                       fold      c      l  c_own  l_own   c_nb   l_nb   diff
+bear3EP                bear -0.009  0.067  0.407  0.489  0.417  0.421  0.077
+bearPDD                bear  0.059  0.033  0.550  0.531  0.491  0.498 -0.026
+bearVGG                bear  0.108  0.097  0.084  0.074 -0.024 -0.023 -0.011
+bucksYJL               deer -0.051 -0.022  0.017  0.048  0.068  0.070  0.029
+bunnyQ               rabbit -0.008 -0.040  0.197  0.163  0.205  0.203 -0.032
+canieLTT             canine  0.010  0.197  0.181  0.233  0.171  0.036  0.187
+deer2MB                deer  0.091  0.199  0.312  0.390  0.221  0.192  0.108
+deerA4K                deer  0.230  0.216  0.149  0.133 -0.081 -0.083 -0.015
+deerLO1                deer  0.080  0.153  0.195  0.247  0.116  0.094  0.073
+deerSPL                deer  0.040  0.020  0.057  0.028  0.017  0.009 -0.020
+doggieMN5            canine -0.078  0.023  0.205  0.373  0.284  0.350  0.101
+elkML                  deer  0.120  0.045  0.237  0.193  0.117  0.147 -0.075
+foxYSY               canine  0.116  0.053  0.252  0.240  0.137  0.187 -0.062
+foxZED               canine  0.187  0.275  0.386  0.398  0.199  0.123  0.088
+grizzRSS               bear  0.074  0.139  0.267  0.330  0.193  0.191  0.065
+hogRD       cat_raccoon_hog -0.124 -0.203  0.020 -0.121  0.145  0.082 -0.079
+procySTEM   cat_raccoon_hog -0.037  0.055  0.019  0.053  0.056 -0.001  0.092
+rabbitFKP            rabbit -0.041 -0.084  0.199  0.156  0.241  0.240 -0.043
+rabbitJM6            rabbit  0.022  0.112  0.164  0.253  0.141  0.141  0.090
+raccoonVGG  cat_raccoon_hog -0.121 -0.044 -0.077  0.053  0.044  0.097  0.077
+tigerD8H    cat_raccoon_hog  0.130  0.116  0.233  0.200  0.103  0.083 -0.014
+mean leaky-minus-corrected change in bmn by fold:
+                   mean  count
+fold                         
+bear             0.026      4
+canine           0.078      4
+cat_raccoon_hog  0.019      4
+deer             0.017      6
+rabbit           0.005      3
+leaky groups not in corrected: ['foxWDFS', 'huskydog3T', 'pumaRW']                        fold    bmn    own  nb_own
+foxWDFS              canine  0.081  0.464   0.383
+huskydog3T           canine  0.079  0.166   0.087
+pumaRW      cat_raccoon_hog  0.075  0.241   0.167
+leaky run with canieLTT/husky/foxWDFS merged into one unit (pumaRW stays cat fold): n 22 bmn [0.064 0.    0.118] p 0.0066
+corr: bmn unaffected folds (bear/deer/rabbit) +0.055 (n=13, p=0.027); leak folds (canine/crh) +0.010 (n=8)
+leaky: bmn unaffected folds (bear/deer/rabbit) +0.072 (n=13, p=0.021); leak folds (canine/crh) +0.064 (n=11)
+no_body unaffected folds: run-level |own_c - own_l| mean 0.014, max 0.109; |cal diff| 0.012
+infonce unaffected folds: run-level |own_c - own_l| mean 0.079, max 0.269; |cal diff| 0.057
+per-seed bmn mean over all groups, corrected: {0: 0.017, 1: 0.042, 2: 0.054}  leaky: {0: 0.055, 1: 0.05, 2: 0.1}
+
+===== Q1: ToonTwins
+unit-level jump gain (mean over 18 units): 0.258 | run-level mean: 0.438
+S3 decoder-on-true-latent gain, mean over steps x runs: 0.935
+my unit-level jump slope 0.258 | matched unit-level calibration (decoder on true latents, same peak metric) 0.945 -> ratio 0.273
+ToonTwins ratio reported 0.258/0.94 = 0.274 | run-level 0.438/0.94 = 0.466
+ToonTwins per-unit retained ratio mean: 0.271

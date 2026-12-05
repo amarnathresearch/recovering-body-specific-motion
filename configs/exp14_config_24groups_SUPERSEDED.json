@@ -1,0 +1,29 @@
+{
+ "variants": [
+  "no_body",
+  "infonce"
+ ],
+ "folds": [
+  "bear",
+  "deer",
+  "canine",
+  "rabbit",
+  "cat_raccoon_hog"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "steps": 3000,
+ "track": "body",
+ "batch": 16,
+ "clip_len": 12,
+ "from_start": true,
+ "group_source": "built-in list (24 groups, rebuilt from the re-skin check)",
+ "lam_nce": 0.5,
+ "lam_sig": 0.1,
+ "torch": "2.11.0+cu130",
+ "python": "3.13.16",
+ "n_groups": 24
+}

@@ -1,0 +1,26 @@
+{
+ "notebook": "exp10_twin_probe v4 (frozen baseline)",
+ "variant": "infonce",
+ "folds": [
+  0,
+  1,
+  2
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "steps": 3000,
+ "batch": 16,
+ "clip_len": 12,
+ "n_intents": 12,
+ "loss_kw": {
+  "from_start": true
+ },
+ "height_units": "64-px render units; x0.75 for the 48-px model input",
+ "torch": "2.11.0+cu130",
+ "device": "cuda"
+}

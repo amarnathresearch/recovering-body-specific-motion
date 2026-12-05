@@ -1,0 +1,36 @@
+exp,claim,report,mine,match,note
+exp0,twin-centred r,0.998,0.9984,match,
+exp0,slope,1.0,1.001 (origin); 1.001 (OLS),match,
+exp0,bouncy > stiff sets,432/432,centroid 432/432; renderer 432/432,match,
+v4,encoder twin gain (S0),1.0,0.999 (mean all steps x runs); 0.999 (steps 8-10),match (run/step level only),no clip-level column: unit-level CI not checkable
+v4,decoder on true latents gain,0.94 (0.84-1.07),"0.945 [0.847, 1.066]",match,
+v4,peak pair size ratio (steps 8-10),0.34; <1 in 15/15,0.342; <1 in 15/15,match,
+v4,"Spearman(unit gain, twin gap: rms peak_c)",0.87,0.864,alt definition (not the report one),
+v4,"Spearman(unit gain, twin gap: mean |peak_c|)",0.87,0.845,alt definition (not the report one),
+v4,"Spearman(unit gain, twin gap: bouncy-stiff gap)",0.87,0.866,match (0.866 rounds to 0.87; same for any |gap| def. using swap/partner gaps),
+v4,appearance/self swap ratio,4.3x (2.3-6.4); 15/18,"mean of unit ratios (ratio of unit means) 4.26 [2.344, 6.372]; mean of per-run ratios 4.95 [2.767, 7.395]; ratio of grand means 3.70; units app>self: 15/18",match if ratio = mean over units of (unit mean |appearance shift| / unit mean |self shift|),which ratio definition the report uses decides the match
+v4,unit-level jump gain,0.258,0.258,match,pooled run-level mean = 0.438 (very different)
+exp11,D vs A jump gain,+0.22 (0.08-0.34); 14/18; Holm p=0.003,"+0.216 [0.077, 0.334]; 14/18; raw p=0.0004; Holm(7 vs A)=0.0029",match (Holm over the 7 arms vs A),Holm family not stated; check whether 0.003 is raw or Holm
+exp11,strongest pixel - strongest latent (by weight: B_80.0_0.0 vs C_0.0_40.0),+0.02 (p=0.64),+0.019; p=0.640,"match (""strongest"" = largest weight)",
+exp11,strongest pixel - strongest latent (by effect: B_80.0_0.0 vs C_0.0_10.0),+0.02 (p=0.64),+0.009; p=1.000,alt definition (not the report one),
+exp11,colour shortcut change vs A (7 losses),-0.17 to -0.43 px; all Holm p<=0.021,-0.432 to -0.167; max Holm p=0.0208,match (Holm over 7),B_20.0_0.0:-0.362/p0.0001; B_5.0_0.0:-0.325/p0.0001; B_80.0_0.0:-0.432/p0.0001; C_0.0_10.0:-0.248/p0.0056; C_0.0_2.5:-0.167/p0.0208; C_0.0_40.0:-0.351/p0.0001; D_20.0_10.0:-0.400/p0.0001
+exp11,A vs v4 (unit-paired),0.10 vs 0.26; p=0.038,0.099 vs 0.258; diff -0.159; 12/18 lower; p=0.0385,match,
+exp11,D vs v4 (unit-paired),+0.06; 12/18; p=0.28,+0.057; 12/18; p=0.284,match,
+exp12,F1 - F0 jump gain,"+0.243 [0.130, 0.365] 17/18 <0.001","+0.243 [0.130, 0.365]; 17/18; raw p=0.00025; Holm3 p=0.00076",match,
+exp12,F2 - F0 jump gain,"+0.163 [-0.004, 0.307] 14/18 0.027","+0.163 [-0.005, 0.308]; 14/18; raw p=0.02685; Holm3 p=0.02685",match,
+exp12,F3 - F0 jump gain,"+0.410 [0.157, 0.676] 15/18 <0.001","+0.410 [0.160, 0.678]; 15/18; raw p=0.00042; Holm3 p=0.00084",match (CI within bootstrap noise),
+exp12,F1 - F3,-0.167 (p=0.048),-0.167; p=0.0483,match (uncorrected p),
+exp12,F2 - F3,-0.247 (p=0.002),-0.247; p=0.0019,match (uncorrected p),
+exp12,F0 unit-level jump gain,0.271 (v4 0.258),0.271,match,
+exp12,F1 vs v4 (unit-paired),+0.256 (p=0.003),+0.256; 14/18; p=0.0028,match (uncorrected p),
+exp12,peak pair size ratio,0.337 -> 0.584/0.582/0.685; up 9/9 each,F0 0.337; F1 0.584 up 9/9; F2 0.582 up 9/9; F3 0.685 up 9/9,match,
+exp12,limbless units gain,"v4 -0.15 -> F1 0.52, F3 0.68",v4 -0.153; F0 0.087; F1 0.524; F2 0.163; F3 0.681,match,
+exp12,colour shift vs F0,not significantly changed,F1 -0.092 raw p=0.246 Holm=0.389; F2 -0.172 raw p=0.154 Holm=0.389; F3 -0.082 raw p=0.130 Holm=0.389,match (none significant; underpowered),
+exp13,F1-F0 all materials,"+0.207 [0.110, 0.306]; 17/18; Holm<0.001","+0.207 [0.112, 0.304]; 17/18; raw p=0.0002; Holm3=0.0006",match,
+exp13,F1-F0 soft only,"+0.091 [-0.223, 0.396]; 11/18; Holm 0.42","+0.091 [-0.224, 0.392]; 11/18; raw p=0.4171; Holm3=0.4171",match,
+exp13,F1-F0 share firm<soft<bouncy (F1-F0),"+0.156 [-0.007, 0.316]; 13/18; Holm 0.11","+0.156 [-0.007, 0.314]; 13/18; raw p=0.0483; Holm3=0.0966",PARTIAL: estimate/CI/count match; Holm p 0.097 not 0.11,
+exp13,share firm<soft<bouncy levels,F1 0.670 vs F0 0.514,F1 0.670 vs F0 0.514,match,
+exp13,F1 rank head soft between firm & bouncy,0.944; 18/18 units > 1/6,0.944 (looks pooled); unit mean 0.944; units>1/6: 18/18; n looks=108,"match (but the 0.944 is over looks, not sets)","unit of the share is a look (character x material head output), not a set of look|intent"
+exp13,F1 head_c means,"stiff -0.66, firm -0.34, soft +0.24, bouncy +0.76","m1_stiff -0.66, m2_firm -0.34, m3_soft +0.24, m4_bouncy +0.76",match,
+exp13,exp13 F1 unit gain vs exp12 F1,0.515 vs 0.514,0.515 vs 0.514,match,
+exp13,frame IoU exp13 F1 vs exp12 F1,0.481 vs 0.480,exp13 F1 0.480 / exp12 F1 0.462; exp13 F0 0.481 / exp12 F0 0.446,MISMATCH: 0.481/0.480 are exp13 F0/exp13 F1; exp12 F1 IoU is 0.462,
